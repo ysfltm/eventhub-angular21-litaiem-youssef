@@ -1,0 +1,29 @@
+<div class="heading">
+  <h1>Events</h1>
+  <p class="favorite-count" role="status">★ Favorites: {{ favoriteCount() }}</p>
+</div>
+
+<div class="filters" role="group" aria-label="Filter by category">
+  @for (category of categories; track category) {
+    <button
+      type="button"
+      [class.active]="selectedCategory() === category"
+      [attr.aria-pressed]="selectedCategory() === category"
+      (click)="selectedCategory.set(category)"
+    >
+      {{ category }}
+    </button>
+  }
+</div>
+
+<div class="events">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="favoriteIds().includes(event.id)"
+      (favoriteToggle)="toggleFavorite($event)"
+    />
+  } @empty {
+    <p class="empty">No events available</p>
+  }
+</div>

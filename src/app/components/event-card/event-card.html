@@ -1,0 +1,39 @@
+<article class="card">
+  <img class="image" [src]="event().imageUrl" [alt]="event().title" width="800" height="450" />
+
+  <div class="body">
+    <p class="category">{{ event().category | uppercase }}</p>
+    <h2 class="title">{{ event().title }}</h2>
+    <p class="info">
+      <time [attr.datetime]="event().date">{{ event().date | date: 'mediumDate' }}</time>
+      <span class="price">
+        @if (event().price === 0) {
+          Free
+        } @else {
+          {{ event().price | currency: 'EUR' }}
+        }
+      </span>
+    </p>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="favorite"
+        [class.active]="isFavorite()"
+        (click)="favoriteToggle.emit(event().id)"
+      >
+        @if (isFavorite()) {
+          ★ Remove from favorites
+        } @else {
+          ☆ Add to favorites
+        }
+      </button>
+      <a
+        class="details"
+        [routerLink]="['/events', event().id]"
+        [attr.aria-label]="'View details: ' + event().title"
+        >View details</a
+      >
+    </div>
+  </div>
+</article>
